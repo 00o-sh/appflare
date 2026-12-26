@@ -1,6 +1,6 @@
 import { env, waitUntil } from "cloudflare:workers";
 import { redirect } from "@tanstack/react-router";
-import { getRequest, getResponseHeaders } from "@tanstack/react-start/server";
+import { appendResponseHeader, getRequest } from "@tanstack/react-start/server";
 import * as guards from "../auth/guards";
 import { deleteRecoverySecret, sendResetEmailFromSettings } from "../auth/password-email.server";
 import { versionCreatedAt } from "../auth/recovery.server";
@@ -110,8 +110,7 @@ function passOnCookies(headers: Headers): void {
   const cookies = headers.getSetCookie();
   if (cookies.length === 0) return;
   try {
-    const response = getResponseHeaders();
-    for (const cookie of cookies) response.append("set-cookie", cookie);
+    for (const cookie of cookies) appendResponseHeader("set-cookie", cookie);
   } catch {
     // Not inside a TanStack Start request: the next check reads D1 again.
   }
