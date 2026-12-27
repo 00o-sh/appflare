@@ -1,5 +1,5 @@
 /**
- * Worker entry for `@cloudflare/vitest-pool-workers` only. The real entry
+ * Worker entry for `@cloudflare/vitest-plugin` only. The real entry
  * (src/worker.ts) imports TanStack Start's virtual server modules, which exist
  * only under the Start Vite plugin; tests exercise the modules directly and only
  * need the classes behind the `JOBS` and `SELF` bindings to exist.

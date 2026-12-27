@@ -1,4 +1,4 @@
-import { cloudflareTest } from "@cloudflare/vitest-pool-workers";
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
 import { defineConfig } from "vitest/config";
 import { localWorkerCap } from "../../vitest.shared.ts";
 
@@ -8,8 +8,7 @@ import { localWorkerCap } from "../../vitest.shared.ts";
 // fake of the sandbox interface, and wrangler.jsonc (whose `containers` block
 // would need Docker) is not loaded: the bindings are declared below instead.
 //
-// Compatibility date: @cloudflare/vitest-pool-workers 0.22.0 bundles workerd
-// 1.20260815, whose newest supported date is 2026-08-22.
+// Compatibility date: the same as wrangler.jsonc's.
 //
 // Resolution: `@appflare/source` first so `@appflare/schema` resolves to its
 // TypeScript source (no `pnpm build` needed), then the Workers conditions.
@@ -27,7 +26,7 @@ export default defineConfig({
     cloudflareTest({
       main: "./src/index.ts",
       miniflare: {
-        compatibilityDate: "2026-08-22",
+        compatibilityDate: "2026-09-21",
         compatibilityFlags: ["nodejs_compat"],
         r2Buckets: ["BUILDS"],
         bindings: {

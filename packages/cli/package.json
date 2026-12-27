@@ -63,9 +63,9 @@
     "test:dist": "node scripts/smoke-dist.mjs"
   },
   "dependencies": {
-    "@clack/prompts": "1.8.1",
-    "wrangler": "4.136.2",
-    "zod": "4.6.5"
+    "@clack/prompts": "1.9.0",
+    "wrangler": "4.177.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@appflare/pack": "workspace:*",
