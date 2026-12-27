@@ -1,5 +1,5 @@
-import { blake3 } from "@noble/hashes/blake3";
-import { bytesToHex } from "@noble/hashes/utils";
+import { blake3 } from "@noble/hashes/blake3.js";
+import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils.js";
 
 /**
  * Computes the 32-hex asset identifier exactly as wrangler does, so hashes match
@@ -21,7 +21,7 @@ export function assetHash(
   filename: string,
 ): string {
   const input = base64Encode(toBytes(contents)) + extname(filename);
-  return bytesToHex(blake3(input)).slice(0, 32);
+  return bytesToHex(blake3(utf8ToBytes(input))).slice(0, 32);
 }
 
 /** One file's coordinates for {@link buildAssetsManifest}. */

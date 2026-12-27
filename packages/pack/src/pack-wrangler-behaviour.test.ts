@@ -140,10 +140,10 @@ describe("the config's build.command", () => {
 
 describe("keys the packer does not know", () => {
   it("refuses a config with keys wrangler does not know, naming them, and writes nothing", async () => {
-    const c = checkout({ k2: [{ binding: "STREAM" }], analytics: { binding: "SQL" } });
+    const c = checkout({ later_list: [{ binding: "STREAM" }], later_object: { binding: "SQL" } });
     await expect(packed(c)).rejects.toThrow(UnknownWranglerKeyError);
     await expect(packed(c)).rejects.toThrow(
-      /the wrangler config wrangler\.jsonc sets "k2" and "analytics", which the packer does not know/,
+      /the wrangler config wrangler\.jsonc sets "later_list" and "later_object", which the packer does not know/,
     );
     expect(existsSync(path.join(parent, "out"))).toBe(false);
   }, 120_000);

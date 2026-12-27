@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.34.5",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22"
   },
@@ -19,28 +19,22 @@
     "release:pack": "node scripts/release-pack.ts",
     "deploy-repo": "node scripts/build-deploy-repo.ts"
   },
-  "pnpm": {
-    "overrides": {
-      "@types/node": "22.20.4",
-      "debug": "npm:@unabandoned/debug@^5.0.0"
-    }
-  },
   "devDependencies": {
     "@appflare/pack": "workspace:*",
     "@appflare/schema": "workspace:*",
-    "@biomejs/biome": "2.5.14",
-    "@changesets/cli": "3.0.3",
-    "@commitlint/cli": "21.2.3",
-    "@commitlint/config-conventional": "21.2.3",
-    "@cloudflare/vitest-pool-workers": "0.22.0",
-    "@cloudflare/workers-types": "5.20260922.1",
-    "@types/node": "22.20.4",
+    "@biomejs/biome": "2.5.15",
+    "@changesets/cli": "3.2.0",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@cloudflare/workers-types": "5.20261223.1",
+    "@types/node": "22.20.8",
     "create-appflare": "workspace:*",
-    "dotenv-cli": "11.0.0",
-    "tsdown": "0.23.0",
-    "turbo": "2.11.2",
-    "typescript": "7.0.2",
-    "vitest": "4.1.11",
-    "wrangler": "4.136.2"
+    "dotenv-cli": "11.1.0",
+    "tsdown": "0.23.12",
+    "turbo": "2.11.17",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
   }
 }

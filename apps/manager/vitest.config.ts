@@ -1,5 +1,5 @@
 import { globSync, readFileSync } from "node:fs";
-import { cloudflareTest } from "@cloudflare/vitest-pool-workers";
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
 import { defineConfig } from "vitest/config";
 import { localWorkerCap } from "../../vitest.shared.ts";
 
@@ -11,10 +11,6 @@ import { localWorkerCap } from "../../vitest.shared.ts";
 // `main` points at a test entry rather than src/worker.ts: the real entry imports
 // TanStack Start's virtual server modules, which only exist under the Start Vite
 // plugin. The test entry exports the JobWorkflow class the JOBS binding needs.
-//
-// Compatibility date: @cloudflare/vitest-pool-workers 0.22.0 (the latest) bundles
-// workerd 1.20260815, whose newest supported date is 2026-08-22, one month behind
-// wrangler.jsonc. Tests pin that date; nothing tested here depends on newer flags.
 //
 // Resolution: test files run in Vite's `ssr` environment, which takes its
 // conditions from `ssr.resolve.conditions` (the pool only adjusts the top-level,
@@ -33,7 +29,6 @@ import { localWorkerCap } from "../../vitest.shared.ts";
 // (`vi.stubGlobal`) would outlive its file too, so the files that use one run
 // in `worker-isolated`, a runtime each; the list below finds them by reading
 // every test file, so a new one needs no entry here.
-const TEST_COMPATIBILITY_DATE = "2026-08-22";
 const conditions = [
   "@appflare/source",
   "workerd",
@@ -53,13 +48,26 @@ export default defineConfig({
     cloudflareTest({
       main: "./src/test/entry.ts",
       wrangler: { configPath: "./wrangler.jsonc" },
-      miniflare: { compatibilityDate: TEST_COMPATIBILITY_DATE },
     }),
   ],
   resolve: { conditions },
   ssr: { resolve: { conditions } },
   test: {
     ...localWorkerCap,
+    // tsyringe (better-auth's passkeys use it, through @simplewebauthn/server)
+    // ships ES modules that import folders, which workerd can't resolve.
+    // Bundled by Vite first, it loads.
+    deps: {
+      optimizer: {
+        ssr: {
+          enabled: true,
+          include: [
+            "@better-auth/passkey > @simplewebauthn/server",
+            "@better-auth/passkey > @simplewebauthn/server/helpers",
+          ],
+        },
+      },
+    },
     setupFiles: ["./src/test/between-files.ts"],
     projects: [
       { extends: true, test: { name: "worker", include, exclude: isolated, isolate: false } },

@@ -154,6 +154,13 @@ export const singleBuildCommandSchema = z
     if (problem !== null) ctx.addIssue({ code: "custom", message: `buildCommand ${problem}` });
   });
 
+/**
+ * What a build command that is neither one command nor a list of allowed
+ * length is told. Zod reports a list that is too long as a failure of the
+ * whole union, whose own message would not say why.
+ */
+const buildCommandError = `buildCommand must be one command, or a list of 1 to ${MAX_BUILD_COMMANDS} commands`;
+
 /** `install.buildCommand`: one command, or up to {@link MAX_BUILD_COMMANDS} run in order. */
 export type CatalogBuildCommand = string | string[];
 
@@ -248,10 +255,13 @@ export const catalogEntryWorkerSchema = z
       .min(1)
       .describe("Path of this Worker's wrangler config in the repository."),
     buildCommand: z
-      .union([
-        singleBuildCommandSchema,
-        z.array(singleBuildCommandSchema).min(1).max(MAX_BUILD_COMMANDS),
-      ])
+      .union(
+        [
+          singleBuildCommandSchema,
+          z.array(singleBuildCommandSchema).min(1).max(MAX_BUILD_COMMANDS),
+        ],
+        buildCommandError,
+      )
       .describe(
         "The command, or the commands in order, the packer runs at the root of the checkout for " +
           "this Worker, after `install.buildCommand` (when set) and before bundling it. Same " +
@@ -1754,10 +1764,13 @@ export const catalogInstallSchema = z
      * Read it with {@link buildCommandList}.
      */
     buildCommand: z
-      .union([
-        singleBuildCommandSchema,
-        z.array(singleBuildCommandSchema).min(1).max(MAX_BUILD_COMMANDS),
-      ])
+      .union(
+        [
+          singleBuildCommandSchema,
+          z.array(singleBuildCommandSchema).min(1).max(MAX_BUILD_COMMANDS),
+        ],
+        buildCommandError,
+      )
       .describe(
         "The command the packer runs at the root of the checkout after installing dependencies " +
           "(with install scripts disabled) and before bundling, for example " +

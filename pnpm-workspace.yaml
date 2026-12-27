@@ -2,9 +2,15 @@ packages:
   - "apps/*"
   - "packages/*"
 
-# pnpm 10 blocks dependency build scripts by default. Allow the ones our
+# pnpm blocks dependency build scripts by default. Allow the ones our
 # toolchain genuinely needs to compile/download native binaries.
-onlyBuiltDependencies:
-  - esbuild
-  - "@biomejs/biome"
-  - workerd
+allowBuilds:
+  esbuild: true
+  "@biomejs/biome": true
+  workerd: true
+  # Only prints a funding message.
+  core-js: false
+
+overrides:
+  "@types/node": "22.20.8"
+  debug: "npm:@unabandoned/debug@^5.0.0"

@@ -325,8 +325,10 @@ describe("watchSpend: a read that fails", () => {
     });
     const report = await watchSpend(watchEnv(), {}, w.deps());
     // The account's totals lose D1 too, and keep the rest.
-    expect(report).toMatchObject({ status: "watching", failedReads: ["d1", "account"] });
-    expect(spendWatchLog(report)).toContain("failed reads: d1, account");
+    // The reads run at the same time, so either may fail first.
+    expect(report.status).toBe("watching");
+    expect(report.failedReads?.toSorted()).toEqual(["account", "d1"]);
+    expect(spendWatchLog(report)).toMatch(/failed reads: (d1, account|account, d1)/);
     const used = (await readSpendWatchStatus(db()))?.account?.used ?? {};
     expect(used.d1_rows_written).toBeUndefined();
     expect(used.workers_requests).toBeGreaterThan(0);

@@ -112,7 +112,7 @@ describe("the session cookie cache", () => {
     const { userId, headers } = await signIn();
     // The session is revoked elsewhere; the cookie copy still says it is valid.
     await createDb(env.DB).delete(session).where(eq(session.userId, userId));
-    const request = new Request(`${BASE}/api/auth/passkey/generate-register-options?name=Laptop`, {
+    const request = new Request(`${BASE}/api/auth/passkey/list-user-passkeys`, {
       headers: { cookie: headers.get("cookie") ?? "", origin: BASE },
     });
     expect(mayUseSessionCopy(request)).toBe(false);
