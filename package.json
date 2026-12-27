@@ -21,7 +21,8 @@
   },
   "pnpm": {
     "overrides": {
-      "@types/node": "22.20.4"
+      "@types/node": "22.20.4",
+      "debug": "npm:@unabandoned/debug@^5.0.0"
     }
   },
   "devDependencies": {
