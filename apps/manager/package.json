@@ -26,8 +26,8 @@
     "@better-auth/passkey": "1.7.7",
     "@cloudflare/kumo": "2.14.0",
     "@phosphor-icons/react": "2.1.10",
-    "@tanstack/react-router": "1.170.38",
-    "@tanstack/react-start": "1.168.57",
+    "@tanstack/react-router": "1.172.1",
+    "@tanstack/react-start": "1.170.3",
     "bcryptjs": "3.0.3",
     "better-auth": "1.7.7",
     "drizzle-orm": "0.45.3",
@@ -50,7 +50,7 @@
     "drizzle-kit": "0.31.11",
     "happy-dom": "20.14.5",
     "tailwindcss": "4.3.3",
-    "vite": "8.3.0",
+    "vite": "8.4.6",
     "vitest": "4.1.11",
     "wrangler": "4.136.2"
   }
